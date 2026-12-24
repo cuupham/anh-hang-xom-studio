@@ -23,8 +23,11 @@ Mỗi sản phẩm một thư mục ở gốc repo, tên thư mục là slug c�
   privacy/
     index.html   <- trang privacy policy của sản phẩm đó
 index.html       <- trang chủ, liệt kê sản phẩm và link privacy/hỗ trợ
+assets/          <- hệ thiết kế dùng chung (site.css, site.js, favicon, logo sản phẩm)
 .github/ISSUE_TEMPLATE/  <- mẫu báo lỗi/hỗ trợ
 ```
+
+Trang dùng HTML/CSS/JS tĩnh thuần, không framework, không font/CDN/analytics bên ngoài: mở file là chạy, không gửi request nào tới bên thứ ba. Giao diện song ngữ VI/EN (mặc định tiếng Việt, nút chuyển ở header, lựa chọn lưu cục bộ), hỗ trợ chế độ tối theo hệ thống và `prefers-reduced-motion`.
 
 ## Thêm sản phẩm mới
 
