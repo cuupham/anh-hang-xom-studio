@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cuupham.github.io/anh-hang-xom-studio/sitemap.xml
