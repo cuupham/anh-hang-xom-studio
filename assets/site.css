@@ -70,6 +70,8 @@ h1 em{font-style:normal;color:var(--cobalt)}
 background:transparent;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;transition:background .16s ease,color .16s ease}
 .icon-btn svg{width:21px;height:21px}
 .icon-btn:hover{background:var(--ink);color:var(--paper)}
+.icon-primary{background:var(--ink);color:var(--paper)}
+.icon-primary:hover{background:var(--cobalt);border-color:var(--cobalt)}
 .icon-btn::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translate(-50%,4px);
 background:var(--ink);color:var(--paper);font-size:.8rem;font-weight:650;padding:7px 12px;border-radius:8px;
 white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .16s ease,transform .16s ease;z-index:5}

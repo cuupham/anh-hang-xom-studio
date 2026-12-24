@@ -52,7 +52,7 @@
         "<h1>" + esc(p.name) + "</h1>" +
         '<p class="lede" ' + bi(p.lede) + ">" + esc(p.lede.vi) + "</p>" +
         '<div class="p-cta">' +
-        '<a class="btn btn-ink" href="' + p.install + '" target="_blank" rel="noopener"><span data-vi="Cài đặt" data-en="Install">Cài đặt</span></a>' +
+        '<a class="btn btn-ink" href="' + p.install + '" target="_blank" rel="noopener"><span data-vi="Cài đặt trên Edge Add-ons" data-en="Install from Edge Add-ons">Cài đặt trên Edge Add-ons</span></a>' +
         '<a class="btn btn-line" href="privacy/"><span data-vi="Quyền riêng tư" data-en="Privacy">Quyền riêng tư</span></a>' +
         '<a class="btn btn-line" href="' + p.report + '" target="_blank" rel="noopener"><span data-vi="Báo lỗi" data-en="Report a bug">Báo lỗi</span></a>' +
         "</div></div>" +
