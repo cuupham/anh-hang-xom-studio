@@ -1,49 +1,50 @@
 # Anh Hàng Xóm Studio
 
-Trang chính sách quyền riêng tư (privacy policy) và hỗ trợ cho các sản phẩm của nhà phát hành **Anh Hàng Xóm**: tiện ích trình duyệt, ứng dụng di động/máy tính, game và công cụ web.
+Trang nhà của các sản phẩm do Anh Hàng Xóm phát hành, chạy trên GitHub Pages tại
+https://cuupham.github.io/anh-hang-xom-studio/
 
-Repo này chỉ chứa tài liệu và trang tĩnh công khai. Mã nguồn sản phẩm không nằm ở đây.
+Câu chính: “Cần cù trong công việc, thân thiện trong cách sống.”
 
-Trang công khai: https://cuupham.github.io/anh-hang-xom-studio/
+## Cấu trúc
 
-Hỗ trợ / báo lỗi: https://github.com/cuupham/anh-hang-xom-studio/issues
+- `index.html` — trang chủ trung tính đa sản phẩm. Danh mục sản phẩm render sẵn
+  HTML tĩnh (tắt JavaScript vẫn đọc được); khi thêm sản phẩm, thêm một hàng
+  `article.row` theo mẫu hai hàng hiện có, đồng bộ với dữ liệu trong
+  `assets/products.js`.
+- `<slug>/index.html` — trang riêng từng sản phẩm. Nội dung (mô tả, thông số,
+  các bước, phạm vi, link) render từ `assets/products.js` theo
+  `data-product="<slug>"`, không chép tay trong HTML.
+- `<slug>/privacy/index.html` — chính sách quyền riêng tư. URL này gắn trên
+  listing Microsoft Edge Add-ons, không đổi đường dẫn.
+- `assets/products.js` — nguồn dữ liệu sản phẩm duy nhất (slug, tên, mô tả
+  VI/EN, icon, ảnh giao diện, link cài đặt/báo lỗi, thông số, các bước, phạm
+  vi). Đường dẫn tài sản tính từ gốc repo; JS cộng tiền tố theo cấp thư mục.
+- `assets/site.css`, `assets/site.js` — khung giao diện và cơ chế ngôn ngữ
+  dùng chung (`data-vi`/`data-en`, select Tiếng Việt/English, khóa
+  `localStorage` là `ahx-lang`). Không font/CDN/analytics ngoài.
+- `assets/logo.png`, `assets/favicon-32.png`, `assets/favicon-192.png`,
+  `assets/og.png` — logo đỏ hồng–vàng–cobalt nền trong suốt và ảnh chia sẻ.
+- `404.html`, `robots.txt`, `sitemap.xml`.
+- `.github/ISSUE_TEMPLATE/` — mẫu báo lỗi/hỗ trợ, dropdown chọn sản phẩm.
 
-## Sản phẩm
-
-| Sản phẩm | Microsoft Edge Add-ons | Privacy policy |
-| --- | --- | --- |
-| TikTok Keep Playing | https://microsoftedge.microsoft.com/addons/detail/tiktok-keep-playing/ahiniebejiacigeahjfndhnjggdgappn | https://cuupham.github.io/anh-hang-xom-studio/tiktok-keep-playing/privacy/ |
-| YouTube Ad Shield | https://microsoftedge.microsoft.com/addons/detail/youtube-ad-shield/ifhpbgdbhpgcndemkepnoaboblnnapfl | https://cuupham.github.io/anh-hang-xom-studio/youtube-ad-shield/privacy/ |
-
-## Cấu trúc thư mục
-
-Mỗi sản phẩm một thư mục ở gốc repo, tên thư mục là slug của sản phẩm:
-
-```text
-<ten-san-pham>/
-  privacy/
-    index.html   <- trang privacy policy của sản phẩm đó
-index.html       <- trang chủ, liệt kê sản phẩm và link privacy/hỗ trợ
-assets/          <- hệ thiết kế dùng chung (site.css, site.js, favicon, logo sản phẩm)
-assets/products.js <- danh mục sản phẩm: nguồn sự thật duy nhất cho trang chủ
-.github/ISSUE_TEMPLATE/  <- mẫu báo lỗi/hỗ trợ
-```
-
-Trang dùng HTML/CSS/JS tĩnh thuần, không framework, không font/CDN/analytics bên ngoài: mở file là chạy, không gửi request nào tới bên thứ ba. Giao diện song ngữ VI/EN (mặc định tiếng Việt, nút chuyển ở header, lựa chọn lưu cục bộ), hỗ trợ chế độ tối theo hệ thống và `prefers-reduced-motion`.
+Màu thương hiệu: đỏ hồng `#e8436b`, vàng `#ffc94d`, cobalt `#2456c8`, nền giấy
+`#f7f5f0`, mực `#171a26`. Giao diện sáng cố định, không dark mode.
 
 ## Thêm sản phẩm mới
 
-1. Tạo thư mục `<ten-san-pham>/privacy/` với `index.html` là privacy policy của sản phẩm, viết riêng theo dữ liệu thật sản phẩm đó xử lí. Không chép policy của sản phẩm khác nếu hành vi dữ liệu khác nhau. Dùng chung `assets/site.css` + `assets/site.js` như trang privacy mẫu.
-2. Thêm **một mục** vào `assets/products.js` (slug, tên, loại, logo trong `assets/`, mô tả song ngữ) và một dòng vào bảng ở README này. Trang chủ tự dựng thẻ sản phẩm từ dữ liệu đó — không sửa `index.html`. 
-3. Thêm sản phẩm vào dropdown chọn sản phẩm trong `.github/ISSUE_TEMPLATE/support.yml` và tạo label mang tên slug sản phẩm.
-4. Sau khi đẩy lên `main`, mở URL privacy ở chế độ ẩn danh, kiểm tra HTTP 200 và nội dung hiển thị đúng trước khi điền vào hồ sơ store.
+1. Thêm một mục vào `assets/products.js` theo schema hiện có.
+2. Thêm một hàng `article.row` vào danh mục trong `index.html` (đánh số tiếp).
+3. Tạo `<slug>/index.html` sao chép mẫu trang sản phẩm, đổi `data-product`,
+   title, description, canonical.
+4. Tạo `<slug>/privacy/index.html` theo mẫu trang chính sách hiện có.
+5. Thêm icon và ảnh giao diện thật vào `assets/`.
+6. Thêm lựa chọn sản phẩm vào `.github/ISSUE_TEMPLATE/support.yml` và label
+   mang tên slug trong GitHub Issues.
+7. Thêm URL trang sản phẩm và privacy vào `sitemap.xml`.
+8. Kiểm tra desktop + mobile, đổi VI/EN, tắt JavaScript, mọi link bấm tới
+   đúng đích trước khi đẩy lên `main`.
 
-## Quy tắc URL
+## Hỗ trợ
 
-- URL privacy đã điền vào hồ sơ store (Microsoft Edge Add-ons, Chrome Web Store, App Store, Google Play, ...) **không được đổi**: không đổi tên repo, không đổi tên thư mục sản phẩm, không xóa trang. Store và người dùng cũ vẫn trỏ về URL đó.
-- Cập nhật nội dung policy thì sửa tại chỗ trong cùng file và ghi ngày hiệu lực mới trên trang.
-- Nếu buộc phải chuyển URL, giữ trang cũ làm trang chuyển hướng và cập nhật hồ sơ store trước khi gỡ.
-
-## Quyền nội dung
-
-Nội dung trong repo thuộc về Anh Hàng Xóm. Repo không cấp giấy phép mã nguồn; các trang ở đây chỉ để người dùng và store tham chiếu.
+Báo lỗi và hỗ trợ qua GitHub Issues của repo này; link Báo lỗi trên trang sản
+phẩm mở sẵn mẫu và chọn sẵn sản phẩm.
