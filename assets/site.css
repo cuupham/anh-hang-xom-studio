@@ -81,11 +81,14 @@ header.site{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
     radial-gradient(560px 380px at 88% -8%,var(--brand-soft),transparent 65%),
     radial-gradient(480px 340px at -6% 108%,var(--accent-soft),transparent 65%);
   opacity:.75}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero-inner{position:relative;max-width:820px;text-align:center}
+.hero-inner .eyebrow::after{content:"";width:26px;height:2px;background:var(--brand);border-radius:2px}
+.hero-inner .lede{margin-inline:auto}
+.hero-inner .hero-cta,.hero-inner .hero-chips{justify-content:center}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:800;
   letter-spacing:.14em;text-transform:uppercase;color:var(--brand-strong)}
 .eyebrow::before{content:"";width:26px;height:2px;background:var(--brand);border-radius:2px}
-h1{font-size:clamp(2.35rem,5.4vw,3.7rem);line-height:1.12;letter-spacing:-.03em;margin:16px 0 18px}
+h1{font-size:clamp(2.6rem,6vw,4.2rem);line-height:1.12;letter-spacing:-.03em;margin:16px 0 18px}
 h1 .hl{color:var(--brand-strong);white-space:nowrap}
 .lede{font-size:1.14rem;color:var(--ink-2);max-width:34rem;margin:0 0 28px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px}
@@ -181,7 +184,6 @@ footer.site{border-top:1px solid var(--line-soft);padding:40px 0 48px;color:var(
 /* ---------- responsive ---------- */
 @media (max-width:920px){
   .hero{padding:52px 0 48px}
-  .hero-grid{grid-template-columns:1fr;gap:42px}
   .cards{grid-template-columns:1fr}
   .support-grid{grid-template-columns:1fr;gap:36px}
   section{padding:48px 0}
@@ -200,19 +202,7 @@ footer.site{border-top:1px solid var(--line-soft);padding:40px 0 48px;color:var(
 .side-pills span{border:1px solid #333c5c;background:#171d30;color:#dfe3ef;
   border-radius:999px;padding:6px 13px;font-size:.85rem;font-weight:600}
 
-/* ---------- hero house illustration + data-driven product cards ---------- */
-.hero-art{display:grid;place-items:center}
-.hero-art svg{width:min(100%,520px);height:auto}
-.art-sun{fill:var(--brand-soft);stroke:var(--brand);stroke-width:3}
-.art-ring{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:3 9;stroke-linecap:round}
-.art-ground{stroke:var(--line);stroke-width:4;stroke-linecap:round}
-.art-roof{fill:none;stroke:var(--brand);stroke-width:17;stroke-linecap:round;stroke-linejoin:round}
-.art-wall{fill:var(--card);stroke:var(--line);stroke-width:3;stroke-linejoin:round}
-.art-win{fill:var(--bg-soft);stroke:var(--line);stroke-width:2.5}
-.art-door{fill:var(--brand);stroke:var(--brand-strong);stroke-width:3;stroke-linejoin:round}
-.art-knob{fill:#fff}
-.art-icon{fill:none;stroke:var(--brand-strong);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.art-plant{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round}
+/* ---------- data-driven product cards (assets/products.js) ---------- */
 .product-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .pcard{background:var(--card);border:1px solid var(--line-soft);border-radius:26px;
   box-shadow:var(--shadow);padding:32px;display:flex;flex-direction:column}
@@ -247,8 +237,3 @@ footer.site{border-top:1px solid var(--line-soft);padding:40px 0 48px;color:var(
 .switch[aria-checked="false"]{background:#39415c}
 .switch[aria-checked="false"]::after{left:4px}
 
-.pcard-grow{border-style:dashed;border-width:1.5px;box-shadow:none;background:transparent;
-  justify-content:center;min-height:220px}
-.pcard-grow h3{font-size:1.25rem;margin-bottom:8px}
-.pcard-grow p{color:var(--ink-2);margin:0;max-width:26rem}
-@media (max-width:560px){.hero-art svg{width:min(100%,330px)}}

@@ -21,15 +21,11 @@
     vi: { privacy: "Chính sách quyền riêng tư", support: "Hỗ trợ / Báo lỗi", demoOn: "Đang bật", demoOff: "Đang tắt",
           demoLabel: "Giữ tiếng khi chuyển tab",
           demoStatusOn: "Chuyển tab khác — tiếng vẫn phát ở nền.",
-          demoStatusOff: "Chuyển tab khác — tiếng bị dừng ngay.",
-          growTitle: "Kệ này sẽ dài thêm",
-          growBody: "Sản phẩm mới của studio sẽ xuất hiện ngay tại đây, kèm trang quyền riêng tư riêng và cùng một nơi hỗ trợ." },
+          demoStatusOff: "Chuyển tab khác — tiếng bị dừng ngay." },
     en: { privacy: "Privacy Policy", support: "Support / Report a bug", demoOn: "On", demoOff: "Off",
           demoLabel: "Keep audio when switching tabs",
           demoStatusOn: "Switch tabs — audio keeps playing in the background.",
-          demoStatusOff: "Switch tabs — audio stops right away.",
-          growTitle: "This shelf will grow",
-          growBody: "New studio products will appear right here, each with its own privacy policy and the same support home." }
+          demoStatusOff: "Switch tabs — audio stops right away." }
   };
   var SUPPORT_URL = "https://github.com/cuupham/anh-hang-xom-studio/issues";
 
@@ -79,9 +75,7 @@
         svg('<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/>') + esc(STR[lang].privacy) + "</a>" +
         '<a class="btn btn-ghost" href="' + SUPPORT_URL + '">' + esc(STR[lang].support) + "</a>" +
         "</div></article>";
-    }).join("") +
-      '<div class="pcard pcard-grow"><h3>' + esc(STR[lang].growTitle) + "</h3><p>" +
-      esc(STR[lang].growBody) + "</p></div>";
+    }).join("");
     host.querySelectorAll(".card-demo .switch").forEach(function (sw) {
       sw.addEventListener("click", function () {
         var box = sw.closest(".card-demo");
