@@ -1,0 +1,49 @@
+name: Báo lỗi / Hỗ trợ — Bug report / Support
+description: Báo lỗi hoặc hỏi đáp về sản phẩm của Anh Hàng Xóm. Report a bug or ask for support.
+title: "[Hỗ trợ] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Vui lòng không đăng thông tin cá nhân, mật khẩu, cookie hay token trong issue công khai.
+        Please do not post personal information, passwords, cookies, or tokens in public issues.
+  - type: dropdown
+    id: product
+    attributes:
+      label: Sản phẩm / Product
+      options:
+        - TikTok Keep Playing
+        - Khác / Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Phiên bản / Version
+      description: Phiên bản sản phẩm đang dùng, ví dụ 0.2.1. The product version you are using, e.g. 0.2.1.
+      placeholder: "0.2.1"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Trình duyệt / Hệ điều hành — Browser / Operating system
+      description: Ví dụ Microsoft Edge trên Windows 11, Chrome trên macOS, Android 15. E.g. Microsoft Edge on Windows 11.
+      placeholder: "Microsoft Edge / Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Mô tả / Description
+      description: Chuyện gì xảy ra, bạn đã làm gì trước đó, và kết quả bạn mong đợi. What happened, what you did before it, and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Thông tin thêm / Additional information
+      description: Ảnh chụp màn hình hoặc file chẩn đoán nếu có. Screenshots or diagnostic files if available.
+    validations:
+      required: false
