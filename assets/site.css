@@ -122,10 +122,6 @@ section.alt{background:var(--bg-soft);border-block:1px solid var(--line-soft)}
 .steps .n::before{content:counter(step)}
 .steps h3{margin:5px 0 4px;font-size:1.05rem}
 .steps p{margin:0;color:var(--ink-2);font-size:.97rem}
-.warn{display:flex;gap:13px;background:var(--brand-soft);border:1px solid var(--line);
-  border-radius:var(--radius-sm);padding:18px 20px;margin-top:26px}
-.warn svg{width:23px;height:23px;color:var(--brand-strong);flex:none;margin-top:2px}
-.warn p{margin:0;font-size:.95rem}
 .support-card{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);
   padding:32px;box-shadow:var(--shadow)}
 .support-card h3{margin:0 0 9px;font-size:1.3rem;letter-spacing:-.015em}
