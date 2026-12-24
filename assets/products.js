@@ -33,6 +33,11 @@ window.AHX_PRODUCTS = [
         "Runs only on TikTok web — no server, no tracking"
       ]
     },
+    store: {
+      vi: "Cài trên Edge Add-ons",
+      en: "Get it on Edge Add-ons",
+      url: "https://microsoftedge.microsoft.com/addons/detail/tiktok-keep-playing/ahiniebejiacigeahjfndhnjggdgappn"
+    },
     demo: "switch"
   },
   {
@@ -41,8 +46,8 @@ window.AHX_PRODUCTS = [
     category: "extension",
     icon: "assets/youtube-ad-shield.png",
     desc: {
-      vi: "Lọc lịch quảng cáo YouTube ngay từ đầu để video phát liền mạch; quảng cáo nào lọt qua sẽ bị tắt tiếng và tự bỏ qua. Đang chờ duyệt trên Microsoft Edge Add-ons.",
-      en: "Filters YouTube ad schedules up front so videos play uninterrupted; any ad that slips through is muted and skipped automatically. Pending review on Microsoft Edge Add-ons."
+      vi: "Lọc lịch quảng cáo YouTube ngay từ đầu để video phát liền mạch; quảng cáo nào lọt qua sẽ bị tắt tiếng và tự bỏ qua. Đã có trên Microsoft Edge Add-ons.",
+      en: "Filters YouTube ad schedules up front so videos play uninterrupted; any ad that slips through is muted and skipped automatically. Now available on Microsoft Edge Add-ons."
     },
     feats: {
       vi: [
@@ -55,6 +60,11 @@ window.AHX_PRODUCTS = [
         "Five clear toggles, with visible filtered-ad counters",
         "No server, no tracking, no remote code"
       ]
+    },
+    store: {
+      vi: "Cài trên Edge Add-ons",
+      en: "Get it on Edge Add-ons",
+      url: "https://microsoftedge.microsoft.com/addons/detail/youtube-ad-shield/ifhpbgdbhpgcndemkepnoaboblnnapfl"
     }
   }
 ];

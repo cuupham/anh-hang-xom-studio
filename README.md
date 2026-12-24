@@ -10,9 +10,10 @@ Hỗ trợ / báo lỗi: https://github.com/cuupham/anh-hang-xom-studio/issues
 
 ## Sản phẩm
 
-| Sản phẩm | Privacy policy |
-| --- | --- |
-| TikTok Keep Playing | https://cuupham.github.io/anh-hang-xom-studio/tiktok-keep-playing/privacy/ |
+| Sản phẩm | Microsoft Edge Add-ons | Privacy policy |
+| --- | --- | --- |
+| TikTok Keep Playing | https://microsoftedge.microsoft.com/addons/detail/tiktok-keep-playing/ahiniebejiacigeahjfndhnjggdgappn | https://cuupham.github.io/anh-hang-xom-studio/tiktok-keep-playing/privacy/ |
+| YouTube Ad Shield | https://microsoftedge.microsoft.com/addons/detail/youtube-ad-shield/ifhpbgdbhpgcndemkepnoaboblnnapfl | https://cuupham.github.io/anh-hang-xom-studio/youtube-ad-shield/privacy/ |
 
 ## Cấu trúc thư mục
 
