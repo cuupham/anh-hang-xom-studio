@@ -34,5 +34,27 @@ window.AHX_PRODUCTS = [
       ]
     },
     demo: "switch"
+  },
+  {
+    slug: "youtube-ad-shield",
+    name: "YouTube Ad Shield",
+    category: "extension",
+    icon: "assets/youtube-ad-shield.png",
+    desc: {
+      vi: "Lọc lịch quảng cáo YouTube ngay từ đầu để video phát liền mạch; quảng cáo nào lọt qua sẽ bị tắt tiếng và tự bỏ qua. Đang chờ duyệt trên Microsoft Edge Add-ons.",
+      en: "Filters YouTube ad schedules up front so videos play uninterrupted; any ad that slips through is muted and skipped automatically. Pending review on Microsoft Edge Add-ons."
+    },
+    feats: {
+      vi: [
+        "Chỉ chạy trên trang xem video YouTube desktop",
+        "Năm công tắc rõ ràng, xem được số quảng cáo đã lọc",
+        "Không máy chủ, không theo dõi, không tải mã từ xa"
+      ],
+      en: [
+        "Runs only on YouTube desktop watch pages",
+        "Five clear toggles, with visible filtered-ad counters",
+        "No server, no tracking, no remote code"
+      ]
+    }
   }
 ];

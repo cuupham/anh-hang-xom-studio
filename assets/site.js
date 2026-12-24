@@ -18,7 +18,7 @@
       icon: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9z"/>' }
   ];
   var STR = {
-    vi: { privacy: "Chính sách quyền riêng tư", support: "Hỗ trợ / Báo lỗi", một trang quyền riêng tư riêng.", demoOn: "Đang bật", demoOff: "Đang tắt",
+    vi: { privacy: "Chính sách quyền riêng tư", support: "Hỗ trợ / Báo lỗi", demoOn: "Đang bật", demoOff: "Đang tắt",
           demoLabel: "Giữ tiếng khi chuyển tab",
           demoStatusOn: "Chuyển tab khác — tiếng vẫn phát ở nền.",
           demoStatusOff: "Chuyển tab khác — tiếng bị dừng ngay.",
