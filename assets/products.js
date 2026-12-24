@@ -1,6 +1,6 @@
 // Danh mục sản phẩm của Anh Hàng Xóm Studio — nguồn sự thật duy nhất cho trang chủ.
 // Thêm sản phẩm mới = thêm MỘT mục vào mảng này (+ thư mục <slug>/privacy/ và logo trong assets/).
-// Trang chủ tự dựng thẻ sản phẩm và kệ ở hero từ dữ liệu này, không sửa HTML.
+// Trang chủ tự dựng thẻ sản phẩm, trang privacy/ tự liệt kê policy từ dữ liệu này, không sửa HTML.
 //
 // Trường:
 //   slug      thư mục sản phẩm, privacy ở <slug>/privacy/
