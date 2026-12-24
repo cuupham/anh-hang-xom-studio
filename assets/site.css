@@ -101,15 +101,9 @@ section.alt{background:var(--bg-soft);border-block:1px solid var(--line-soft)}
 .sec-head h2{font-size:clamp(1.7rem,3.4vw,2.3rem);letter-spacing:-.025em;line-height:1.2;margin:12px 0 10px}
 .sec-head p{color:var(--ink-2);margin:0;font-size:1.05rem}
 
-/* principles */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+/* plain card (noscript fallback) */
 .card{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);
   padding:28px;box-shadow:var(--shadow)}
-.card .icon{width:48px;height:48px;border-radius:14px;background:var(--brand-soft);
-  display:grid;place-items:center;margin-bottom:17px}
-.card .icon svg{width:25px;height:25px;color:var(--brand-strong)}
-.card:nth-child(2) .icon{background:var(--accent-soft)}
-.card:nth-child(2) .icon svg{color:var(--accent)}
 .card h3{margin:0 0 8px;font-size:1.13rem;letter-spacing:-.01em}
 .card p{margin:0;color:var(--ink-2);font-size:.97rem}
 
@@ -180,7 +174,6 @@ footer.site{border-top:1px solid var(--line-soft);padding:40px 0 48px;color:var(
 /* ---------- responsive ---------- */
 @media (max-width:920px){
   .hero{padding:52px 0 48px}
-  .cards{grid-template-columns:1fr}
   .support-grid{grid-template-columns:1fr;gap:36px}
   section{padding:48px 0}
 }
