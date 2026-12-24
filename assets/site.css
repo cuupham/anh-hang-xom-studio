@@ -121,17 +121,6 @@ section.alt{background:var(--bg-soft);border-block:1px solid var(--line-soft)}
 .support-card h3{margin:0 0 9px;font-size:1.3rem;letter-spacing:-.015em}
 .support-card p{color:var(--ink-2);margin:0 0 22px}
 
-/* faq */
-.faq{display:grid;gap:12px;max-width:820px}
-details{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius-sm);
-  padding:4px 22px}
-summary{cursor:pointer;font-weight:700;padding:16px 0;min-height:44px;list-style:none;
-  display:flex;justify-content:space-between;align-items:center;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.35rem;color:var(--brand-strong);font-weight:600;flex:none}
-details[open] summary::after{content:"–"}
-details p{margin:0 0 18px;color:var(--ink-2)}
-
 /* footer */
 footer.site{border-top:1px solid var(--line-soft);padding:40px 0 48px;color:var(--ink-2);font-size:.93rem}
 .foot{display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center}
