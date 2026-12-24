@@ -22,8 +22,11 @@
     });
     var t = document.body.getAttribute(lang === "en" ? "data-title-en" : "data-title-vi");
     if (t) document.title = t;
-    var sel = document.getElementById("lang");
-    if (sel) sel.value = lang;
+    var cur = document.getElementById("lang-current");
+    if (cur) cur.textContent = lang === "en" ? "English" : "Tiếng Việt";
+    document.querySelectorAll(".lang-menu li").forEach(function (li) {
+      li.setAttribute("aria-selected", li.getAttribute("data-lang") === lang ? "true" : "false");
+    });
     try { localStorage.setItem(KEY, lang); } catch (e) {}
   }
   // Render trang sản phẩm từ dữ liệu một nguồn theo slug.
@@ -60,8 +63,37 @@
         '<p class="scope"><b data-vi="Phạm vi:" data-en="Scope:">Phạm vi:</b> <span ' + bi(p.scope) + ">" + esc(p.scope.vi) + "</span></p></section>";
     }
   }
-  var sel = document.getElementById("lang");
-  if (sel) sel.addEventListener("change", function () { applyLang(sel.value); });
+  var btn = document.getElementById("lang-btn");
+  var menu = document.getElementById("lang-menu");
+  if (btn && menu) {
+    var items = Array.prototype.slice.call(menu.querySelectorAll("li"));
+    var close = function () { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); };
+    var open = function () {
+      menu.hidden = false; btn.setAttribute("aria-expanded", "true");
+      var sel = menu.querySelector('[aria-selected="true"]') || items[0];
+      sel.focus();
+    };
+    btn.addEventListener("click", function () { menu.hidden ? open() : close(); });
+    btn.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(); }
+    });
+    items.forEach(function (li, i) {
+      li.addEventListener("click", function () { applyLang(li.getAttribute("data-lang")); close(); btn.focus(); });
+      li.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); li.click(); }
+        else if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+        else if (e.key === "Escape") { close(); btn.focus(); }
+        else if (e.key === "Tab") { close(); }
+      });
+    });
+    document.addEventListener("click", function (e) {
+      if (!menu.hidden && !e.target.closest(".lang")) close();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !menu.hidden) { close(); btn.focus(); }
+    });
+  }
   applyLang(savedLang());
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
