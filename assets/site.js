@@ -21,11 +21,11 @@
     vi: { privacy: "Chính sách quyền riêng tư", support: "Hỗ trợ / Báo lỗi", demoOn: "Đang bật", demoOff: "Đang tắt",
           demoLabel: "Giữ tiếng khi chuyển tab",
           demoStatusOn: "Chuyển tab khác — tiếng vẫn phát ở nền.",
-          demoStatusOff: "Chuyển tab khác — tiếng bị dừng ngay.", readPolicy: "Đọc chính sách" },
+          demoStatusOff: "Chuyển tab khác — tiếng bị dừng ngay." },
     en: { privacy: "Privacy Policy", support: "Support / Report a bug", demoOn: "On", demoOff: "Off",
           demoLabel: "Keep audio when switching tabs",
           demoStatusOn: "Switch tabs — audio keeps playing in the background.",
-          demoStatusOff: "Switch tabs — audio stops right away.", readPolicy: "Read the policy" }
+          demoStatusOff: "Switch tabs — audio stops right away." }
   };
   var SUPPORT_URL = "https://github.com/cuupham/anh-hang-xom-studio/issues";
 
@@ -88,20 +88,6 @@
     });
   }
 
-  function renderPrivacyIndex(lang) {
-    var host = document.getElementById("privacy-index");
-    if (!host) return;
-    var root = host.dataset.root || "";
-    var products = window.AHX_PRODUCTS || [];
-    host.innerHTML = products.map(function (p) {
-      return '<a class="privacy-item" href="' + esc(root + p.slug) + '/privacy/">' +
-        '<img src="' + esc(root + p.icon) + '" alt="" width="56" height="56">' +
-        '<span class="privacy-item-text"><strong>' + esc(p.name) + "</strong>" +
-        "<span>" + esc(catOf(p.category)[lang]) + "</span></span>" +
-        '<span class="privacy-item-cta">' + esc(STR[lang].readPolicy) +
-        svg('<path d="M5 12h14m0 0-6-6m6 6-6 6"/>') + "</span></a>";
-    }).join("");
-  }
 
   function setLang(lang, save) {
     root.dataset.lang = lang;
@@ -112,7 +98,6 @@
     var titled = document.querySelector("[data-title-vi]");
     if (titled) document.title = lang === "vi" ? titled.dataset.titleVi : titled.dataset.titleEn;
     renderProducts(lang);
-    renderPrivacyIndex(lang);
     if (save) {
       try { localStorage.setItem("ahx-lang", lang); } catch (e) { /* private mode */ }
     }

@@ -23,8 +23,6 @@ Mỗi sản phẩm một thư mục ở gốc repo, tên thư mục là slug c�
 <ten-san-pham>/
   privacy/
     index.html   <- trang privacy policy của sản phẩm đó
-privacy/
-  index.html     <- trang Quyền riêng tư chung, tự liệt kê policy từng sản phẩm từ assets/products.js
 index.html       <- trang chủ, liệt kê sản phẩm và link privacy/hỗ trợ
 assets/          <- hệ thiết kế dùng chung (site.css, site.js, favicon, logo sản phẩm)
 assets/products.js <- danh mục sản phẩm: nguồn sự thật duy nhất cho trang chủ
@@ -36,7 +34,7 @@ Trang dùng HTML/CSS/JS tĩnh thuần, không framework, không font/CDN/analyti
 ## Thêm sản phẩm mới
 
 1. Tạo thư mục `<ten-san-pham>/privacy/` với `index.html` là privacy policy của sản phẩm, viết riêng theo dữ liệu thật sản phẩm đó xử lí. Không chép policy của sản phẩm khác nếu hành vi dữ liệu khác nhau. Dùng chung `assets/site.css` + `assets/site.js` như trang privacy mẫu.
-2. Thêm **một mục** vào `assets/products.js` (slug, tên, loại, logo trong `assets/`, mô tả song ngữ) và một dòng vào bảng ở README này. Trang chủ tự dựng thẻ sản phẩm và trang Quyền riêng tư chung tự liệt kê policy từ dữ liệu đó — không sửa `index.html` hay `privacy/index.html`. Link Quyền riêng tư ở chân trang chủ trỏ về trang chung này, không trỏ thẳng policy của một sản phẩm. 
+2. Thêm **một mục** vào `assets/products.js` (slug, tên, loại, logo trong `assets/`, mô tả song ngữ) và một dòng vào bảng ở README này. Trang chủ tự dựng thẻ sản phẩm từ dữ liệu đó — không sửa `index.html`. 
 3. Thêm sản phẩm vào dropdown chọn sản phẩm trong `.github/ISSUE_TEMPLATE/support.yml` và tạo label mang tên slug sản phẩm.
 4. Sau khi đẩy lên `main`, mở URL privacy ở chế độ ẩn danh, kiểm tra HTTP 200 và nội dung hiển thị đúng trước khi điền vào hồ sơ store.
 
