@@ -100,7 +100,7 @@ window.AHX_PRODUCTS = [
       "en": "background audio only. No feed automation, no downloads, no ad blocking. LIVE is out of scope."
     },
     "privacy": "tiktok-keep-playing/privacy/",
-    "report": "https://github.com/cuupham/anh-hang-xom-studio/issues/new?template=support.yml&product=TikTok%20Keep%20Playing"
+    "report": "https://github.com/cuupham/anh-hang-xom-studio/issues/new?template=support.yml&title=%5BTikTok%20Keep%20Playing%5D%20B%C3%A1o%20l%E1%BB%97i%20%2F%20H%E1%BB%97%20tr%E1%BB%A3"
   },
   {
     "slug": "youtube-ad-shield",
@@ -200,6 +200,6 @@ window.AHX_PRODUCTS = [
       "en": "committed for YouTube desktop watch pages. Shorts, LIVE, Music and embeds are only guaranteed not to break."
     },
     "privacy": "youtube-ad-shield/privacy/",
-    "report": "https://github.com/cuupham/anh-hang-xom-studio/issues/new?template=support.yml&product=YouTube%20Ad%20Shield"
+    "report": "https://github.com/cuupham/anh-hang-xom-studio/issues/new?template=support.yml&title=%5BYouTube%20Ad%20Shield%5D%20B%C3%A1o%20l%E1%BB%97i%20%2F%20H%E1%BB%97%20tr%E1%BB%A3"
   }
 ];
