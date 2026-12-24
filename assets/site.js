@@ -1,6 +1,6 @@
 // Anh Hàng Xóm Studio — language toggle + data-driven product rendering.
 // Products come from assets/products.js (window.AHX_PRODUCTS): adding a product
-// there updates the hero shelf and the product grid with no HTML edits.
+// there updates the product grid with no HTML edits.
 // No network calls. Language choice is kept in localStorage only.
 (function () {
   "use strict";
@@ -18,17 +18,13 @@
       icon: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9z"/>' }
   ];
   var STR = {
-    vi: { privacy: "Chính sách quyền riêng tư", support: "Hỗ trợ / Báo lỗi",
-          shelfTitle: "Kệ sản phẩm", shelfNote: "Mỗi sản phẩm một thẻ, một trang quyền riêng tư riêng.",
-          soon: "Sắp có", demoOn: "Đang bật", demoOff: "Đang tắt",
+    vi: { privacy: "Chính sách quyền riêng tư", support: "Hỗ trợ / Báo lỗi", một trang quyền riêng tư riêng.", demoOn: "Đang bật", demoOff: "Đang tắt",
           demoLabel: "Giữ tiếng khi chuyển tab",
           demoStatusOn: "Chuyển tab khác — tiếng vẫn phát ở nền.",
           demoStatusOff: "Chuyển tab khác — tiếng bị dừng ngay.",
           growTitle: "Kệ này sẽ dài thêm",
           growBody: "Sản phẩm mới của studio sẽ xuất hiện ngay tại đây, kèm trang quyền riêng tư riêng và cùng một nơi hỗ trợ." },
-    en: { privacy: "Privacy Policy", support: "Support / Report a bug",
-          shelfTitle: "Product shelf", shelfNote: "One card and one privacy policy per product.",
-          soon: "Coming soon", demoOn: "On", demoOff: "Off",
+    en: { privacy: "Privacy Policy", support: "Support / Report a bug", demoOn: "On", demoOff: "Off",
           demoLabel: "Keep audio when switching tabs",
           demoStatusOn: "Switch tabs — audio keeps playing in the background.",
           demoStatusOff: "Switch tabs — audio stops right away.",
@@ -49,28 +45,6 @@
   function svg(paths, cls) {
     return '<svg class="' + (cls || "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
       'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + "</svg>";
-  }
-
-  function renderShelf(lang) {
-    var host = document.getElementById("hero-shelf");
-    if (!host) return;
-    var products = window.AHX_PRODUCTS || [];
-    var present = {};
-    products.forEach(function (p) { present[p.category] = true; });
-    var tiles = products.map(function (p) {
-      return '<a class="tile" href="#san-pham">' +
-        '<img src="' + esc(p.icon) + '" alt="" width="46" height="46">' +
-        "<span><strong>" + esc(p.name) + "</strong><small>" + esc(catOf(p.category)[lang]) + "</small></span></a>";
-    });
-    CATEGORIES.forEach(function (c) {
-      if (present[c.id]) return;
-      tiles.push('<div class="tile tile-soon">' + svg(c.icon, "tile-icon") +
-        "<span><strong>" + esc(c[lang]) + "</strong><small>" + esc(STR[lang].soon) + "</small></span></div>");
-    });
-    host.innerHTML =
-      '<div class="shelf-head"><strong>' + esc(STR[lang].shelfTitle) + "</strong>" +
-      "<span>" + esc(STR[lang].shelfNote) + "</span></div>" +
-      '<div class="shelf-grid">' + tiles.join("") + "</div>";
   }
 
   function demoHtml(lang) {
@@ -128,7 +102,6 @@
     });
     var titled = document.querySelector("[data-title-vi]");
     if (titled) document.title = lang === "vi" ? titled.dataset.titleVi : titled.dataset.titleEn;
-    renderShelf(lang);
     renderProducts(lang);
     if (save) {
       try { localStorage.setItem("ahx-lang", lang); } catch (e) { /* private mode */ }
