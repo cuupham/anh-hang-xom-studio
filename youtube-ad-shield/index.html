@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f5f0">
 <title>YouTube Ad Shield — Anh Hàng Xóm Studio</title>
 <meta name="description" content="Lọc lịch quảng cáo YouTube trước khi phát. Quảng cáo lọt qua sẽ bị tắt tiếng và bỏ qua khi có thể.">
 <link rel="canonical" href="https://cuupham.github.io/anh-hang-xom-studio/youtube-ad-shield/">
@@ -11,17 +13,19 @@
 <meta property="og:description" content="Lọc lịch quảng cáo YouTube trước khi phát. Quảng cáo lọt qua sẽ bị tắt tiếng và bỏ qua khi có thể.">
 <meta property="og:url" content="https://cuupham.github.io/anh-hang-xom-studio/youtube-ad-shield/">
 <meta property="og:image" content="https://cuupham.github.io/anh-hang-xom-studio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../assets/favicon-192.png">
-<link rel="stylesheet" href="../assets/site.css?v=20261224d">
-<script>try{if(localStorage.getItem('ahx-lang')==='en')document.documentElement.lang='en'}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=20261231a">
+<noscript><style>html.ahx-en-pending body{visibility:visible!important}</style></noscript>
+<script>(function(){var r=document.documentElement,l=null;try{var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='vi')l=q;else{var s=localStorage.getItem('ahx-lang');if(s==='en'||s==='vi')l=s;}}catch(e){}if(!l){var n=(navigator.languages&&navigator.languages[0])||navigator.language||'vi';l=/^vi\b/i.test(n)?'vi':'en';}r.lang=l;if(l==='en'){r.classList.add('ahx-en-pending');setTimeout(function(){r.classList.remove('ahx-en-pending');},1500);}})();</script>
 </head>
 <body data-title-vi="YouTube Ad Shield — Anh Hàng Xóm Studio" data-title-en="YouTube Ad Shield — Anh Hàng Xóm Studio">
 <a class="skip" href="#main" data-vi="Bỏ qua tới nội dung" data-en="Skip to content">Bỏ qua tới nội dung</a>
 <header class="masthead">
   <div class="wrap masthead-in">
     <a class="lockup" href="../" aria-label="Anh Hàng Xóm Studio">
-      <img src="../assets/logo.png" alt="" width="52" height="52">
+      <img src="../assets/logo.png" alt="" width="52" height="52" decoding="async">
       <b>Anh Hàng Xóm <span>Studio</span></b>
     </a>
     <nav data-aria-vi="Chính" data-aria-en="Main" aria-label="Chính">
@@ -29,8 +33,9 @@
       <a href="https://github.com/cuupham/anh-hang-xom-studio/issues" target="_blank" rel="noopener" data-vi="Hỗ trợ" data-en="Support">Hỗ trợ</a>
     </nav>
     <div class="lang">
-      <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Ngôn ngữ / Language">
+      <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+        <span class="sr-only" data-vi="Ngôn ngữ: " data-en="Language: ">Ngôn ngữ: </span>
         <span id="lang-current">Tiếng Việt</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </button>
@@ -44,15 +49,44 @@
 <div class="ribbon" aria-hidden="true"></div>
 <main id="main" class="wrap">
   <a class="back" href="../#san-pham"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5m6-7-7 7 7 7"/></svg><span data-vi="Tất cả sản phẩm" data-en="All products">Tất cả sản phẩm</span></a>
-  <div data-product="youtube-ad-shield" data-base="../">
-    <noscript><h1>YouTube Ad Shield</h1><p>Lọc lịch quảng cáo trước khi video phát. Quảng cáo lọt qua sẽ bị tắt tiếng và bỏ qua khi có thể, quảng cáo phụ bị ẩn đi.</p>
-    <p><a href="https://microsoftedge.microsoft.com/addons/detail/youtube-ad-shield/ifhpbgdbhpgcndemkepnoaboblnnapfl">Cài đặt / Install</a> · <a href="privacy/">Quyền riêng tư / Privacy</a></p></noscript>
-  </div>
+  <section class="p-hero">
+    <div>
+      <span class="picon"><img src="../assets/youtube-ad-shield-icon.png" alt="YouTube Ad Shield" width="88" height="88" decoding="async"></span>
+      <h1>YouTube Ad Shield</h1>
+      <p class="lede" data-vi="Lọc lịch quảng cáo trước khi video phát. Quảng cáo lọt qua sẽ bị tắt tiếng và bỏ qua khi có thể, quảng cáo phụ bị ẩn đi." data-en="Filters ad schedules before the video plays. Ads that slip through are muted and skipped when possible, companion ads are hidden.">Lọc lịch quảng cáo trước khi video phát. Quảng cáo lọt qua sẽ bị tắt tiếng và bỏ qua khi có thể, quảng cáo phụ bị ẩn đi.</p>
+      <div class="p-cta">
+        <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/youtube-ad-shield/ifhpbgdbhpgcndemkepnoaboblnnapfl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span data-vi="Cài đặt trên Edge Add-ons" data-en="Install from Edge Add-ons">Cài đặt trên Edge Add-ons</span></a>
+        <a class="btn btn-line" href="privacy/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.6 3 7.7 7 9.3 4-1.6 7-4.7 7-9.3V5.8z"/><path d="m9 11.6 2.2 2.2L15.4 9.6"/></svg><span data-vi="Quyền riêng tư" data-en="Privacy">Quyền riêng tư</span></a>
+        <a class="btn btn-line" href="https://github.com/cuupham/anh-hang-xom-studio/issues/new?template=support.yml&amp;product=YouTube%20Ad%20Shield&amp;title=%5BYouTube%20Ad%20Shield%5D%20B%C3%A1o%20l%E1%BB%97i%20%2F%20H%E1%BB%97%20tr%E1%BB%A3" data-href-vi="https://github.com/cuupham/anh-hang-xom-studio/issues/new?template=support.yml&amp;product=YouTube%20Ad%20Shield&amp;title=%5BYouTube%20Ad%20Shield%5D%20B%C3%A1o%20l%E1%BB%97i%20%2F%20H%E1%BB%97%20tr%E1%BB%A3" data-href-en="https://github.com/cuupham/anh-hang-xom-studio/issues/new?template=support.yml&amp;product=YouTube%20Ad%20Shield&amp;title=%5BYouTube%20Ad%20Shield%5D%20Bug%20report%20%2F%20Support" target="_blank" rel="noopener"><span data-vi="Báo lỗi" data-en="Report a bug">Báo lỗi</span></a>
+      </div>
+    </div>
+    <div class="p-shot">
+      <button type="button" class="shot-trigger" data-zoom="../assets/youtube-ad-shield-ui.png" data-zoom-alt-vi="Giao diện YouTube Ad Shield" data-zoom-alt-en="YouTube Ad Shield interface" data-aria-vi="Phóng to giao diện YouTube Ad Shield" data-aria-en="Zoom YouTube Ad Shield interface" aria-label="Phóng to giao diện YouTube Ad Shield">
+        <img class="yt" src="../assets/youtube-ad-shield-ui.png" width="274" height="676" decoding="async" data-alt-vi="Giao diện YouTube Ad Shield" data-alt-en="YouTube Ad Shield interface" alt="Giao diện YouTube Ad Shield">
+      </button>
+      <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg><span data-vi="Phóng to" data-en="Zoom">Phóng to</span></span>
+    </div>
+  </section>
+  <section class="spec">
+      <div><span data-vi="Nền tảng" data-en="Platform">Nền tảng</span><b data-vi="Microsoft Edge" data-en="Microsoft Edge">Microsoft Edge</b></div>
+      <div><span data-vi="Điều khiển" data-en="Controls">Điều khiển</span><b data-vi="Năm công tắc, bộ đếm tại chỗ" data-en="Five toggles, local counters">Năm công tắc, bộ đếm tại chỗ</b></div>
+      <div><span data-vi="Quyền" data-en="Permissions">Quyền</span><b data-vi="storage, scripting · YouTube" data-en="storage, scripting · YouTube">storage, scripting · YouTube</b></div>
+      <div><span data-vi="Dữ liệu" data-en="Data">Dữ liệu</span><b data-vi="Không lưu mã video" data-en="No video IDs stored">Không lưu mã video</b></div>
+  </section>
+  <section class="how">
+    <h2 data-vi="Ba lớp xử lí" data-en="Three layers">Ba lớp xử lí</h2>
+    <div class="steps">
+      <div class="step"><i>01</i><h3 data-vi="Lọc trước" data-en="Filter first">Lọc trước</h3><p data-vi="Lịch quảng cáo bị lọc khỏi dữ liệu phát trước khi video bắt đầu." data-en="Ad schedules are filtered from playback data before the video starts.">Lịch quảng cáo bị lọc khỏi dữ liệu phát trước khi video bắt đầu.</p></div>
+      <div class="step"><i>02</i><h3 data-vi="Chặn lọt" data-en="Catch slips">Chặn lọt</h3><p data-vi="Quảng cáo lọt qua bị tắt tiếng và bỏ qua ngay khi có thể." data-en="Ads that slip through are muted and skipped as soon as possible.">Quảng cáo lọt qua bị tắt tiếng và bỏ qua ngay khi có thể.</p></div>
+      <div class="step"><i>03</i><h3 data-vi="Ẩn quảng cáo phụ" data-en="Hide companions">Ẩn quảng cáo phụ</h3><p data-vi="Quảng cáo đi kèm và lớp phủ trên trang xem bị ẩn đi." data-en="Companion and overlay ads on the watch page are hidden.">Quảng cáo đi kèm và lớp phủ trên trang xem bị ẩn đi.</p></div>
+    </div>
+    <p class="scope"><b data-vi="Phạm vi:" data-en="Scope:">Phạm vi:</b> <span data-vi="cam kết cho trang xem video YouTube trên máy tính. Shorts, LIVE, Music và video nhúng chỉ bảo đảm không làm hỏng trang." data-en="committed for YouTube desktop watch pages. Shorts, LIVE, Music and embeds are only guaranteed not to break.">cam kết cho trang xem video YouTube trên máy tính. Shorts, LIVE, Music và video nhúng chỉ bảo đảm không làm hỏng trang.</span></p>
+  </section>
 </main>
 <footer>
   <div class="wrap foot">
     <a class="lockup" href="../" aria-label="Anh Hàng Xóm Studio">
-      <img src="../assets/logo.png" alt="" width="64" height="64">
+      <img src="../assets/logo.png" alt="" width="58" height="58" decoding="async">
       <b>Anh Hàng Xóm <span>Studio</span></b>
     </a>
     <nav data-aria-vi="Chân trang" data-aria-en="Footer" aria-label="Chân trang">
@@ -62,7 +96,6 @@
     <p class="fine">© <span id="year">2026</span> Anh Hàng Xóm Studio.</p>
   </div>
 </footer>
-<script src="../assets/products.js?v=20261224d"></script>
-<script src="../assets/site.js?v=20261224d"></script>
+<script src="../assets/site.js?v=20261231a"></script>
 </body>
 </html>

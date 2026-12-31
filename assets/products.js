@@ -1,14 +1,17 @@
 // Nguồn dữ liệu sản phẩm duy nhất. Thêm sản phẩm: thêm một mục vào mảng này,
-// tạo thư mục <slug>/ theo mẫu trang sản phẩm và <slug>/privacy/, thêm lựa chọn
-// vào .github/ISSUE_TEMPLATE/support.yml. Đường dẫn tài sản tính từ gốc repo.
+// tạo src/privacy/<slug>.html, thêm lựa chọn vào .github/ISSUE_TEMPLATE/support.yml,
+// rồi chạy `node scripts/build.mjs`. Đường dẫn tài sản tính từ gốc repo.
 window.AHX_PRODUCTS = [
   {
     "slug": "tiktok-keep-playing",
     "name": "TikTok Keep Playing",
     "icon": "assets/tiktok-keep-playing-icon.png",
     "shot": "assets/tiktok-keep-playing-ui.png",
+    "shotW": 508,
+    "shotH": 256,
     "shotClass": "",
     "install": "https://microsoftedge.microsoft.com/addons/detail/tiktok-keep-playing/ahiniebejiacigeahjfndhnjggdgappn",
+    "privacyMeta": "TikTok Keep Playing không thu thập, không truyền, không bán dữ liệu của bạn. Chính sách quyền riêng tư đầy đủ của Anh Hàng Xóm.",
     "desc": {
       "vi": "Giữ tiếng TikTok phát tiếp khi chuyển tab, thu nhỏ cửa sổ hay chuyển ứng dụng. Một công tắc, bật là nghe.",
       "en": "Keeps TikTok audio playing when you switch tabs, minimize the window or change apps. One switch, on and listening."
@@ -100,15 +103,21 @@ window.AHX_PRODUCTS = [
       "en": "background audio only. No feed automation, no downloads, no ad blocking. LIVE is out of scope."
     },
     "privacy": "tiktok-keep-playing/privacy/",
-    "report": "https://github.com/cuupham/anh-hang-xom-studio/issues/new?template=support.yml&title=%5BTikTok%20Keep%20Playing%5D%20B%C3%A1o%20l%E1%BB%97i%20%2F%20H%E1%BB%97%20tr%E1%BB%A3"
+    "report": {
+      "vi": "https://github.com/cuupham/anh-hang-xom-studio/issues/new?template=support.yml&product=TikTok%20Keep%20Playing&title=%5BTikTok%20Keep%20Playing%5D%20B%C3%A1o%20l%E1%BB%97i%20%2F%20H%E1%BB%97%20tr%E1%BB%A3",
+      "en": "https://github.com/cuupham/anh-hang-xom-studio/issues/new?template=support.yml&product=TikTok%20Keep%20Playing&title=%5BTikTok%20Keep%20Playing%5D%20Bug%20report%20%2F%20Support"
+    }
   },
   {
     "slug": "youtube-ad-shield",
     "name": "YouTube Ad Shield",
     "icon": "assets/youtube-ad-shield-icon.png",
     "shot": "assets/youtube-ad-shield-ui.png",
+    "shotW": 274,
+    "shotH": 676,
     "shotClass": "yt",
     "install": "https://microsoftedge.microsoft.com/addons/detail/youtube-ad-shield/ifhpbgdbhpgcndemkepnoaboblnnapfl",
+    "privacyMeta": "YouTube Ad Shield không thu thập, không gửi, không bán dữ liệu của bạn. Chính sách quyền riêng tư đầy đủ của Anh Hàng Xóm.",
     "desc": {
       "vi": "Lọc lịch quảng cáo YouTube trước khi phát. Quảng cáo lọt qua sẽ bị tắt tiếng và bỏ qua khi có thể.",
       "en": "Filters YouTube ad schedules before playback. Ads that slip through are muted and skipped when possible."
@@ -200,6 +209,9 @@ window.AHX_PRODUCTS = [
       "en": "committed for YouTube desktop watch pages. Shorts, LIVE, Music and embeds are only guaranteed not to break."
     },
     "privacy": "youtube-ad-shield/privacy/",
-    "report": "https://github.com/cuupham/anh-hang-xom-studio/issues/new?template=support.yml&title=%5BYouTube%20Ad%20Shield%5D%20B%C3%A1o%20l%E1%BB%97i%20%2F%20H%E1%BB%97%20tr%E1%BB%A3"
+    "report": {
+      "vi": "https://github.com/cuupham/anh-hang-xom-studio/issues/new?template=support.yml&product=YouTube%20Ad%20Shield&title=%5BYouTube%20Ad%20Shield%5D%20B%C3%A1o%20l%E1%BB%97i%20%2F%20H%E1%BB%97%20tr%E1%BB%A3",
+      "en": "https://github.com/cuupham/anh-hang-xom-studio/issues/new?template=support.yml&product=YouTube%20Ad%20Shield&title=%5BYouTube%20Ad%20Shield%5D%20Bug%20report%20%2F%20Support"
+    }
   }
 ];
