@@ -7,10 +7,9 @@ Câu chính: “Cần cù trong công việc, thân thiện trong cách sống.�
 
 ## Cấu trúc
 
-- `assets/products.js` — nguồn dữ liệu sản phẩm duy nhất (slug, tên, mô tả
-  VI/EN, icon, ảnh giao diện kèm kích thước, link cài đặt/báo lỗi VI/EN,
-  thông số, các bước, phạm vi, mô tả privacy). Đường dẫn tài sản tính từ gốc
-  repo; script build tự cộng tiền tố theo cấp thư mục.
+- `assets/products.js` — nguồn dữ liệu danh mục (`AHX_CATEGORIES`: `extension`,
+  `app`, `web`, `cli`) và sản phẩm (`AHX_PRODUCTS`) duy nhất. Đường dẫn tài sản
+  tính từ gốc repo; script build tự cộng tiền tố theo cấp thư mục.
 - `src/privacy/<slug>.html` — nội dung chính sách quyền riêng tư (hai khối
   VI/EN). URL xuất ra `<slug>/privacy/index.html` gắn trên listing Microsoft
   Edge Add-ons, không đổi đường dẫn.
@@ -19,10 +18,12 @@ Câu chính: “Cần cù trong công việc, thân thiện trong cách sống.�
   0 CLS), `<slug>/privacy/index.html`, `404.html` và `sitemap.xml` từ một khung
   header/footer/SVG duy nhất. Chạy `--check` để kiểm tra file đã đồng bộ.
 - `scripts/gen_og.py` — tạo `assets/og.png` (`1200×630`) bằng Python + Pillow.
-- `assets/site.css`, `assets/site.js` — khung giao diện, cơ chế ngôn ngữ
-  (tự nhận diện `navigator.language` lần đầu, hỗ trợ `?lang=en|vi`, lưu
-  `localStorage` khóa `ahx-lang`) và lightbox `<dialog>` phóng to ảnh giao
-  diện. Không font/CDN/analytics ngoài.
+- `assets/site.css`, `assets/site.js` — hệ giao diện Editorial Bento đỏ rượu
+  vang, bộ lọc sản phẩm theo thể loại (`Extension`, `App`, `Web Tool`,
+  `CLI & Script`), cơ chế ngôn ngữ (tự nhận diện `navigator.language` lần đầu,
+  hỗ trợ `?lang=en|vi`, lưu `localStorage` khóa `ahx-lang`), chống chữ mồ côi
+  cuối dòng và lightbox `<dialog>` phóng to ảnh. Dùng Google Fonts (`Be Vietnam
+  Pro`, `Fraunces`, `JetBrains Mono`) có fallback hệ thống; không analytics.
 - `assets/logo.png`, `assets/favicon-32.png`, `assets/favicon-192.png`,
   `assets/og.png` — mascot chibi Anh Hàng Xóm đội mũ bucket đỏ rượu vang giấu
   mắt (nền trong suốt) và ảnh chia sẻ.
