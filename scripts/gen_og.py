@@ -38,8 +38,8 @@ def main() -> None:
     img = Image.new("RGBA", (W, H), PAPER)
 
     # Subtle ambient radial washes matching site.css
-    draw_soft_radial(img, int(W * 0.08), int(H * -0.05), 520, (126, 31, 52), 28)
-    draw_soft_radial(img, int(W * 0.96), int(H * 0.14), 540, (228, 179, 90), 34)
+    draw_soft_radial(img, int(W * 0.08), int(H * -0.05), 540, (126, 31, 52), 30)
+    draw_soft_radial(img, int(W * 0.96), int(H * 0.14), 560, (228, 179, 90), 38)
 
     draw = ImageDraw.Draw(img)
 
@@ -53,14 +53,14 @@ def main() -> None:
 
     # Left logo
     logo = Image.open(LOGO_PATH).convert("RGBA")
-    logo_size = 224
+    logo_size = 232
     logo_resized = logo.resize((logo_size, logo_size), Image.Resampling.LANCZOS)
-    logo_x = 92
+    logo_x = 90
     logo_y = (H - logo_size) // 2 + 4
     img.alpha_composite(logo_resized, (logo_x, logo_y))
 
     # Right text block
-    text_x = 364
+    text_x = 368
     max_right = 1120
     title_prefix = "Anh Hàng Xóm "
     title_accent = "Studio"
@@ -80,12 +80,12 @@ def main() -> None:
     font_sub = ImageFont.truetype(str(FONT_REG_PATH), 33)
     font_url = ImageFont.truetype(str(FONT_REG_PATH), 22)
 
-    title_y = 204
+    title_y = 198
     draw.text((text_x, title_y), title_prefix, font=font_title, fill=INK)
     prefix_adv = draw.textlength(title_prefix, font=font_title)
     draw.text((text_x + prefix_adv, title_y), title_accent, font=font_title, fill=WINE)
 
-    sub_y1 = title_y + 84
+    sub_y1 = title_y + 88
     sub_y2 = sub_y1 + 48
     draw.text((text_x, sub_y1), "Cần cù trong công việc,", font=font_sub, fill=MUTED)
     draw.text((text_x, sub_y2), "thân thiện trong cách sống.", font=font_sub, fill=WINE)

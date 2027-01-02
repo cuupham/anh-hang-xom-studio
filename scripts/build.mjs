@@ -95,10 +95,10 @@ function renderPage({ prefix, homeHref, canonicalPath, titleVi, titleEn, ogTitle
 <meta property="og:title" content="${esc(effectiveOgTitle)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonicalUrl)}">
-<meta property="og:image" content="${SITE_URL}/assets/og.png">
+<meta property="og:image" content="${SITE_URL}/assets/og.png?v=${ASSET_VER}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${prefix}assets/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="${prefix}assets/favicon-192.png">
+<link rel="icon" href="${prefix}assets/favicon-32.png?v=${ASSET_VER}" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="${prefix}assets/favicon-192.png?v=${ASSET_VER}">
 <link rel="stylesheet" href="${prefix}assets/site.css?v=${ASSET_VER}">
 <noscript><style>html.ahx-en-pending body{visibility:visible!important}</style></noscript>
 <script>${LANG_BOOT}</script>
@@ -108,7 +108,7 @@ function renderPage({ prefix, homeHref, canonicalPath, titleVi, titleEn, ogTitle
 <header class="masthead">
   <div class="wrap masthead-in">
     <a class="lockup" href="${homeHref}" aria-label="Anh Hàng Xóm Studio">
-      <img src="${prefix}assets/logo.png" alt="" width="52" height="52" decoding="async">
+      <img src="${prefix}assets/logo.png?v=${ASSET_VER}" alt="" width="52" height="52" decoding="async">
       <b>Anh Hàng Xóm <span>Studio</span></b>
     </a>
     <nav data-aria-vi="Chính" data-aria-en="Main" aria-label="Chính">
@@ -136,14 +136,14 @@ ${mainHtml}
 <footer>
   <div class="wrap foot">
     <a class="lockup" href="${homeHref}" aria-label="Anh Hàng Xóm Studio">
-      <img src="${prefix}assets/logo.png" alt="" width="58" height="58" decoding="async">
+      <img src="${prefix}assets/logo.png?v=${ASSET_VER}" alt="" width="58" height="58" decoding="async">
       <b>Anh Hàng Xóm <span>Studio</span></b>
     </a>
     <nav data-aria-vi="Chân trang" data-aria-en="Footer" aria-label="Chân trang">
       <a href="${homeHref}#san-pham" data-vi="Sản phẩm" data-en="Products">Sản phẩm</a>
       <a href="${ISSUES_URL}" target="_blank" rel="noopener" data-vi="Hỗ trợ" data-en="Support">Hỗ trợ</a>
     </nav>
-    <p class="fine">© <span id="year">2026</span> Anh Hàng Xóm Studio.</p>
+    <p class="fine">© <span id="year">2027</span> Anh Hàng Xóm Studio.</p>
   </div>
 </footer>
 <script src="${prefix}assets/site.js?v=${ASSET_VER}"></script>
