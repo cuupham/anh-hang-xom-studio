@@ -1,27 +1,69 @@
-/* Anh Hàng Xóm Studio — ngôn ngữ (auto-detect + ?lang= + localStorage) & lightbox ảnh. */
+/* Anh Hàng Xóm Studio — Ngôn ngữ (VI/EN), lọc thể loại sản phẩm & lightbox ảnh. */
 (function () {
   "use strict";
   var KEY = "ahx-lang";
   var currentLang = "vi";
+  var activeCategory = "all";
 
-  function queryLang() {
+  function queryParam(name) {
     try {
-      var q = new URLSearchParams(window.location.search).get("lang");
-      return q === "en" || q === "vi" ? q : null;
+      return new URLSearchParams(window.location.search).get(name);
     } catch (e) {
       return null;
     }
   }
 
   function resolveLang() {
-    var q = queryLang();
-    if (q) return q;
+    var q = queryParam("lang");
+    if (q === "en" || q === "vi") return q;
     try {
       var saved = localStorage.getItem(KEY);
       if (saved === "en" || saved === "vi") return saved;
     } catch (e) {}
     var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "vi";
     return /^vi\b/i.test(nav) ? "vi" : "en";
+  }
+
+  function updateCatalogView() {
+    var cards = document.querySelectorAll(".catalog-grid .pcard");
+    if (!cards.length) return;
+
+    var shown = 0;
+    cards.forEach(function (card) {
+      var cat = card.getAttribute("data-category");
+      var match = activeCategory === "all" || cat === activeCategory;
+      card.hidden = !match;
+      if (match) shown++;
+    });
+
+    document.querySelectorAll(".filter-tab").forEach(function (tab) {
+      tab.setAttribute("aria-pressed", tab.getAttribute("data-cat") === activeCategory ? "true" : "false");
+    });
+
+    var empty = document.getElementById("empty-workshop");
+    if (empty) {
+      empty.hidden = shown > 0;
+      if (shown === 0) {
+        var tab = document.querySelector('.filter-tab[data-cat="' + activeCategory + '"] [data-cat-label]');
+        var catName = tab ? tab.textContent : activeCategory;
+        var title = document.getElementById("empty-title");
+        if (title) {
+          title.textContent = currentLang === "en"
+            ? catName + " are coming to the workshop"
+            : "Nhóm " + catName + " đang được chuẩn bị";
+        }
+      }
+    }
+  }
+
+  function setCategory(cat, opts) {
+    var valid = document.querySelector('.filter-tab[data-cat="' + cat + '"]');
+    activeCategory = valid ? cat : "all";
+    updateCatalogView();
+    if (opts && opts.scroll) {
+      var sec = document.getElementById("san-pham");
+      if (sec) sec.scrollIntoView({ behavior: "smooth" });
+    }
   }
 
   function applyLang(lang, opts) {
@@ -56,11 +98,12 @@
       li.setAttribute("aria-selected", li.getAttribute("data-lang") === currentLang ? "true" : "false");
     });
 
+    updateCatalogView();
     document.documentElement.classList.remove("ahx-en-pending");
 
     if (opts && opts.persist) {
       try { localStorage.setItem(KEY, currentLang); } catch (e) {}
-      if (queryLang() && window.history && window.history.replaceState) {
+      if (queryParam("lang") && window.history && window.history.replaceState) {
         try {
           var url = new URL(window.location.href);
           url.searchParams.set("lang", currentLang);
@@ -70,7 +113,7 @@
     }
   }
 
-  // Language dropdown
+  // Accessible language dropdown
   var btn = document.getElementById("lang-btn");
   var menu = document.getElementById("lang-menu");
   if (btn && menu) {
@@ -80,7 +123,7 @@
       menu.hidden = false;
       btn.setAttribute("aria-expanded", "true");
       var sel = menu.querySelector('[aria-selected="true"]') || items[0];
-      sel.focus();
+      if (sel) sel.focus();
     };
     btn.addEventListener("click", function () { menu.hidden ? open() : close(); });
     btn.addEventListener("keydown", function (e) {
@@ -105,6 +148,30 @@
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && !menu.hidden) { close(); btn.focus(); }
+    });
+  }
+
+  // Category filter controls (tabs, hero workbench cards, footer links, empty reset)
+  document.querySelectorAll(".filter-tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      setCategory(tab.getAttribute("data-cat"), { scroll: false });
+    });
+  });
+
+  document.querySelectorAll("[data-jump-cat]").forEach(function (el) {
+    el.addEventListener("click", function (e) {
+      var targetCat = el.getAttribute("data-jump-cat");
+      if (document.getElementById("san-pham")) {
+        e.preventDefault();
+        setCategory(targetCat, { scroll: true });
+      }
+    });
+  });
+
+  var resetBtn = document.getElementById("empty-reset");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function () {
+      setCategory("all", { scroll: false });
     });
   }
 
@@ -139,9 +206,7 @@
       if (e.target === dialog) dialog.close();
     });
     dialog.addEventListener("close", function () {
-      if (lastTrigger && typeof lastTrigger.focus === "function") {
-        lastTrigger.focus();
-      }
+      if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
       lastTrigger = null;
     });
     document.body.appendChild(dialog);
@@ -167,6 +232,10 @@
     dlg.setAttribute("aria-label", cap);
     dlg.showModal();
   });
+
+  // Support optional ?cat=<id> deep-link on homepage
+  var initialCat = queryParam("cat");
+  if (initialCat) activeCategory = initialCat;
 
   applyLang(resolveLang(), { persist: false });
 
