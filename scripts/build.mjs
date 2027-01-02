@@ -11,7 +11,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SITE_URL = "https://cuupham.github.io/anh-hang-xom-studio";
 const ISSUES_URL = "https://github.com/cuupham/anh-hang-xom-studio/issues";
-const ASSET_VER = "20261231a";
+const ASSET_VER = "20270102a";
 const CHECK_MODE = process.argv.includes("--check");
 
 // Inline language bootstrapper matching assets/site.js priority:

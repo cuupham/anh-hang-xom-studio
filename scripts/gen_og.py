@@ -8,11 +8,10 @@ OUT_PATH = ROOT / "assets" / "og.png"
 
 W, H = 1200, 630
 PAPER = (247, 245, 240, 255)      # #f7f5f0
-INK = (23, 26, 38, 255)           # #171a26
-MUTED = (85, 90, 105, 255)        # #555a69
-COBALT = (36, 86, 200, 255)       # #2456c8
-PINK = (232, 67, 107, 255)        # #e8436b
-YELLOW = (255, 201, 77, 255)      # #ffc94d
+INK = (28, 21, 25, 255)           # #1c1519
+MUTED = (94, 84, 89, 255)         # #5e5459
+WINE = (126, 31, 52, 255)         # #7e1f34
+GOLD = (228, 179, 90, 255)        # #e4b35a
 
 FONT_BOLD_PATH = Path("C:/Windows/Fonts/segoeuib.ttf")
 FONT_REG_PATH = Path("C:/Windows/Fonts/segoeui.ttf")
@@ -39,19 +38,18 @@ def main() -> None:
     img = Image.new("RGBA", (W, H), PAPER)
 
     # Subtle ambient radial washes matching site.css
-    draw_soft_radial(img, int(W * 0.08), int(H * -0.05), 520, (232, 67, 107), 30)
-    draw_soft_radial(img, int(W * 0.96), int(H * 0.14), 540, (36, 86, 200), 30)
-    draw_soft_radial(img, int(W * 0.52), int(H * 0.92), 460, (255, 201, 77), 28)
+    draw_soft_radial(img, int(W * 0.08), int(H * -0.05), 520, (126, 31, 52), 28)
+    draw_soft_radial(img, int(W * 0.96), int(H * 0.14), 540, (228, 179, 90), 34)
 
     draw = ImageDraw.Draw(img)
 
-    # Top ribbon matching site.css proportions: 42% pink / 16% yellow / 42% cobalt
+    # Top ribbon matching site.css proportions: 64% wine / 20% gold / 16% ink
     ribbon_h = 10
-    p_end = int(W * 0.42)
-    y_end = int(W * 0.58)
-    draw.rectangle((0, 0, p_end, ribbon_h), fill=PINK)
-    draw.rectangle((p_end, 0, y_end, ribbon_h), fill=YELLOW)
-    draw.rectangle((y_end, 0, W, ribbon_h), fill=COBALT)
+    w_end = int(W * 0.64)
+    g_end = int(W * 0.84)
+    draw.rectangle((0, 0, w_end, ribbon_h), fill=WINE)
+    draw.rectangle((w_end, 0, g_end, ribbon_h), fill=GOLD)
+    draw.rectangle((g_end, 0, W, ribbon_h), fill=INK)
 
     # Left logo
     logo = Image.open(LOGO_PATH).convert("RGBA")
@@ -85,12 +83,12 @@ def main() -> None:
     title_y = 204
     draw.text((text_x, title_y), title_prefix, font=font_title, fill=INK)
     prefix_adv = draw.textlength(title_prefix, font=font_title)
-    draw.text((text_x + prefix_adv, title_y), title_accent, font=font_title, fill=COBALT)
+    draw.text((text_x + prefix_adv, title_y), title_accent, font=font_title, fill=WINE)
 
     sub_y1 = title_y + 84
     sub_y2 = sub_y1 + 48
     draw.text((text_x, sub_y1), "Cần cù trong công việc,", font=font_sub, fill=MUTED)
-    draw.text((text_x, sub_y2), "thân thiện trong cách sống.", font=font_sub, fill=COBALT)
+    draw.text((text_x, sub_y2), "thân thiện trong cách sống.", font=font_sub, fill=WINE)
 
     url_y = sub_y2 + 78
     draw.text((text_x, url_y), "cuupham.github.io/anh-hang-xom-studio", font=font_url, fill=MUTED)
