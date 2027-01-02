@@ -24,13 +24,14 @@ Câu chính: “Cần cù trong công việc, thân thiện trong cách sống.�
   `localStorage` khóa `ahx-lang`) và lightbox `<dialog>` phóng to ảnh giao
   diện. Không font/CDN/analytics ngoài.
 - `assets/logo.png`, `assets/favicon-32.png`, `assets/favicon-192.png`,
-  `assets/og.png` — logo đỏ hồng–vàng–cobalt nền trong suốt và ảnh chia sẻ.
+  `assets/og.png` — mascot chibi Anh Hàng Xóm đội mũ bucket đỏ rượu vang giấu
+  mắt (nền trong suốt) và ảnh chia sẻ.
 - `robots.txt`, `.github/ISSUE_TEMPLATE/` — mẫu báo lỗi/hỗ trợ, dropdown chọn
   sản phẩm (`product` được điền sẵn qua query string từ link Báo lỗi).
 
-Màu thương hiệu: đỏ hồng `#e8436b`, vàng `#ffc94d`, cobalt `#2456c8` (CTA
-chính), nền giấy ấm `#f7f5f0`, nền phụ `#eeebe4`, viền `#d4cfc5`, mực
-`#171a26`. Giao diện sáng cố định (`color-scheme: light`), không dark mode.
+Màu thương hiệu: đỏ rượu vang `#7e1f34` (CTA chính), vàng champagne `#e4b35a`,
+nền giấy ấm `#f7f5f0`, nền phụ `#eeebe4`, viền `#d6cfc7`, mực trầm `#1c1519`.
+Giao diện sáng cố định (`color-scheme: light`), không dark mode.
 
 ## Thêm sản phẩm mới
 

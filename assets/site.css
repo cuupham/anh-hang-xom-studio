@@ -1,4 +1,4 @@
-/* Anh Hàng Xóm Studio — hệ thiết kế 2026 (nâng cấp màu, CTA Cobalt, responsive & lightbox). */
+/* Anh Hàng Xóm Studio — hệ thiết kế Đỏ Rượu Vang (Wine Red + Champagne Gold + Warm Paper). */
 :root {
   color-scheme: light;
   --paper: #f7f5f0;
@@ -6,18 +6,19 @@
   --paper-bot: #f1eee7;
   --paper2: #eeebe4;
   --surface: #ffffff;
-  --ink: #171a26;
-  --ink-soft: #33384a;
-  --muted: #555a69;
-  --line: #d4cfc5;
-  --line-strong: #bdb7ac;
-  --cobalt: #2456c8;
-  --cobalt-hover: #1b44a6;
-  --cobalt-soft: #eaf0fd;
-  --pink: #e8436b;
-  --yellow: #ffc94d;
-  --selection: #f6cdd8;
-  --shadow-rgb: 23, 26, 38;
+  --ink: #1c1519;
+  --ink-soft: #3a2d33;
+  --muted: #5e5459;
+  --line: #d6cfc7;
+  --line-strong: #c0b7ae;
+  --wine: #7e1f34;
+  --wine-hover: #611626;
+  --wine-soft: #f7e9ec;
+  --wine-rgb: 126, 31, 52;
+  --gold: #e4b35a;
+  --gold-rgb: 228, 179, 90;
+  --selection: #edd0d7;
+  --shadow-rgb: 28, 21, 25;
   --white: #ffffff;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -43,15 +44,14 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(900px 520px at 8% -5%, rgba(232, 67, 107, .11), transparent 60%),
-    radial-gradient(900px 560px at 96% 12%, rgba(36, 86, 200, .11), transparent 60%),
-    radial-gradient(760px 480px at 52% 38%, rgba(255, 201, 77, .11), transparent 62%),
+    radial-gradient(920px 520px at 8% -5%, rgba(var(--wine-rgb), .10), transparent 60%),
+    radial-gradient(900px 560px at 96% 12%, rgba(var(--gold-rgb), .14), transparent 60%),
     linear-gradient(180deg, var(--paper-top) 0%, var(--paper) 44%, var(--paper-bot) 100%);
 }
 main { flex: 1; }
 ::selection { background: var(--selection); color: var(--ink); }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--wine); outline-offset: 3px; }
 .sr-only {
   position: absolute;
   width: 1px;
@@ -90,7 +90,7 @@ a { color: inherit; }
 }
 .lockup img { width: 52px; height: auto; display: block; }
 .lockup b { font-size: 1.12rem; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
-.lockup b span { color: var(--cobalt); }
+.lockup b span { color: var(--wine); }
 .masthead nav { display: flex; align-items: center; gap: 24px; }
 .masthead nav a {
   text-decoration: none;
@@ -99,7 +99,7 @@ a { color: inherit; }
   color: var(--muted);
   transition: color .15s ease;
 }
-.masthead nav a:hover { color: var(--cobalt); text-decoration: underline; text-underline-offset: 5px; }
+.masthead nav a:hover { color: var(--wine); text-decoration: underline; text-underline-offset: 5px; }
 
 /* Language dropdown */
 .lang { position: relative; }
@@ -152,12 +152,12 @@ a { color: inherit; }
   color: var(--ink);
   cursor: pointer;
 }
-.lang-menu li svg { width: 16px; height: 16px; color: var(--cobalt); opacity: 0; flex: none; }
-.lang-menu li:hover, .lang-menu li:focus-visible { background: var(--cobalt-soft); outline: none; }
-.lang-menu li[aria-selected="true"] { color: var(--cobalt); font-weight: 700; }
+.lang-menu li svg { width: 16px; height: 16px; color: var(--wine); opacity: 0; flex: none; }
+.lang-menu li:hover, .lang-menu li:focus-visible { background: var(--wine-soft); outline: none; }
+.lang-menu li[aria-selected="true"] { color: var(--wine); font-weight: 700; }
 .lang-menu li[aria-selected="true"] svg { opacity: 1; }
 
-.ribbon { height: 5px; background: linear-gradient(90deg, var(--pink) 0 42%, var(--yellow) 42% 58%, var(--cobalt) 58% 100%); }
+.ribbon { height: 5px; background: linear-gradient(90deg, var(--wine) 0 64%, var(--gold) 64% 84%, var(--ink) 84% 100%); }
 
 /* Hero */
 .hero { padding: 36px 0 0; }
@@ -182,7 +182,7 @@ h1 {
   margin: 24px 0 0;
   max-width: 15ch;
 }
-h1 em { font-style: normal; color: var(--cobalt); }
+h1 em { font-style: normal; color: var(--wine); }
 .hero-row { padding: 28px 0 44px; border-bottom: 1px solid var(--line); }
 .hero-row p { margin: 0; font-size: 1.15rem; color: var(--muted); max-width: 36rem; }
 
@@ -205,12 +205,12 @@ h1 em { font-style: normal; color: var(--cobalt); }
 }
 .btn svg { width: 18px; height: 18px; flex: none; }
 .btn-sm { min-height: 44px; padding: 9px 18px; font-size: .92rem; }
-.btn-primary { background: var(--cobalt); border-color: var(--cobalt); color: var(--white); }
+.btn-primary { background: var(--wine); border-color: var(--wine); color: var(--white); }
 .btn-primary:hover {
-  background: var(--cobalt-hover);
-  border-color: var(--cobalt-hover);
+  background: var(--wine-hover);
+  border-color: var(--wine-hover);
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px -8px rgba(36, 86, 200, .45);
+  box-shadow: 0 8px 20px -8px rgba(var(--wine-rgb), .45);
 }
 .btn-primary:active { transform: translateY(0); box-shadow: none; }
 .btn-line { background: rgba(255, 255, 255, .55); border-color: var(--ink); color: var(--ink); }
@@ -230,7 +230,7 @@ h1 em { font-style: normal; color: var(--cobalt); }
   transition: color .15s ease;
 }
 .open-link svg { width: 17px; height: 17px; transition: transform .16s ease; }
-.open-link:hover { color: var(--cobalt); text-decoration: underline; text-underline-offset: 5px; }
+.open-link:hover { color: var(--wine); text-decoration: underline; text-underline-offset: 5px; }
 .open-link:hover svg { transform: translateX(4px); }
 
 /* Homepage product index */
@@ -255,7 +255,7 @@ a.picon:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -12px rgba(
 .picon img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .row h3 { margin: 2px 0 8px; font-size: 1.6rem; letter-spacing: -.025em; line-height: 1.2; font-weight: 800; }
 .row h3 a { text-decoration: none; transition: color .15s ease; }
-.row h3 a:hover { color: var(--cobalt); text-decoration: underline; text-underline-offset: 5px; }
+.row h3 a:hover { color: var(--wine); text-decoration: underline; text-underline-offset: 5px; }
 .row .desc { margin: 0 0 20px; color: var(--muted); max-width: 32rem; }
 .row-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; }
 
@@ -309,7 +309,7 @@ a.picon:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -12px rgba(
   box-shadow: 0 4px 12px rgba(var(--shadow-rgb), .12);
   transition: background .15s ease, color .15s ease, border-color .15s ease;
 }
-.shot-zoom:hover { background: var(--cobalt); border-color: var(--cobalt); color: var(--white); }
+.shot-zoom:hover { background: var(--wine); border-color: var(--wine); color: var(--white); }
 .shot-zoom svg { width: 17px; height: 17px; }
 
 /* Product detail page */
@@ -323,7 +323,7 @@ a.picon:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -12px rgba(
   padding: 26px 0 0;
   transition: color .15s ease;
 }
-.back:hover { color: var(--cobalt); }
+.back:hover { color: var(--wine); }
 .back svg { width: 18px; height: 18px; transition: transform .16s ease; }
 .back:hover svg { transform: translateX(-3px); }
 
@@ -389,7 +389,7 @@ a.picon:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -12px rgba(
   transition: background .15s ease, color .15s ease, border-color .15s ease;
 }
 .zoom-hint svg { width: 14px; height: 14px; }
-.p-shot:hover .zoom-hint { background: var(--cobalt); border-color: var(--cobalt); color: var(--white); }
+.p-shot:hover .zoom-hint { background: var(--wine); border-color: var(--wine); color: var(--white); }
 
 .spec { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
 .spec div { padding: 26px 24px 26px 0; }
@@ -402,10 +402,10 @@ a.picon:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -12px rgba(
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
 .step { padding: 26px 28px 26px 0; }
 .step + .step { border-left: 1px solid var(--line); padding-left: 28px; }
-.step i { display: block; font-style: normal; font-weight: 800; color: var(--cobalt); margin-bottom: 10px; letter-spacing: .06em; }
+.step i { display: block; font-style: normal; font-weight: 800; color: var(--wine); margin-bottom: 10px; letter-spacing: .06em; }
 .step h3 { margin: 0 0 7px; font-size: 1.1rem; font-weight: 700; }
 .step p { margin: 0; color: var(--muted); }
-.scope { margin: 32px 0 0; border-left: 3px solid var(--pink); padding: 6px 0 6px 20px; color: var(--muted); max-width: 46rem; }
+.scope { margin: 32px 0 0; border-left: 3px solid var(--wine); padding: 6px 0 6px 20px; color: var(--muted); max-width: 46rem; }
 .scope b { color: var(--ink); }
 
 /* Privacy policy pages */
@@ -413,8 +413,8 @@ a.picon:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -12px rgba(
 .policy h1 { font-size: clamp(2rem, 4.6vw, 3.3rem); max-width: none; margin: 14px 0 18px; }
 .policy h2 { font-size: 1.32rem; letter-spacing: -.02em; margin: 32px 0 10px; font-weight: 800; }
 .policy p, .policy li { color: var(--ink-soft); }
-.policy a:not(.back) { color: var(--cobalt); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-.policy a:not(.back):hover { color: var(--cobalt-hover); }
+.policy a:not(.back) { color: var(--wine); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.policy a:not(.back):hover { color: var(--wine-hover); }
 .policy code { background: var(--paper2); padding: 1px 6px; border-radius: 6px; font-size: .92em; border: 1px solid var(--line); }
 .policy-eyebrow {
   display: inline-block;
@@ -424,7 +424,7 @@ a.picon:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -12px rgba(
   font-weight: 700;
   letter-spacing: .16em;
   text-transform: uppercase;
-  color: var(--cobalt);
+  color: var(--wine);
 }
 .policy-meta {
   display: flex;
@@ -454,7 +454,7 @@ footer .lockup img { width: 58px; height: auto; }
 .foot { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
 .foot nav { display: flex; gap: 24px; flex-wrap: wrap; }
 .foot nav a { text-decoration: none; font-weight: 600; color: var(--muted); transition: color .15s ease; }
-.foot nav a:hover { color: var(--cobalt); text-decoration: underline; text-underline-offset: 5px; }
+.foot nav a:hover { color: var(--wine); text-decoration: underline; text-underline-offset: 5px; }
 .foot .fine { width: 100%; margin: 6px 0 0; color: var(--muted); font-size: .9rem; }
 
 /* Native dialog screenshot lightbox */
